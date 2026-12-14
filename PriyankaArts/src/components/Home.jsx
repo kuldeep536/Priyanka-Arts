@@ -7,7 +7,7 @@ import Hero from "./Hero";
 import About from "./About";
 import Commission from "./Commision";
 import Footer from "./Footer";
-import { Link } from "react-router-dom"
+
 
 
 
