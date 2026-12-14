@@ -1,4 +1,4 @@
-import logo from "../../img/Logo.png"
+import logo from "../../img/logo.png"
 
 function Navbar() {
   return (
