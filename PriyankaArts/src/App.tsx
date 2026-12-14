@@ -1,0 +1,39 @@
+import { Routes, Route } from "react-router-dom";
+import Home from "./components/Home";
+import AllArtworks from "./Artwork";
+import Contact from "./components/Contact";
+
+function App() {
+  interface ContactFormData {
+  name: string;
+  email: string;
+  enquiry: string;
+  message: string;
+}
+  const handleContactSubmit = async (formData: ContactFormData) => {
+  const response = await fetch("http://localhost:5000/api/contact", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(formData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to send enquiry");
+  }
+
+  return data;
+};
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/artworks" element={<AllArtworks />} />
+      <Route path="/contact" element={<Contact onSubmit={handleContactSubmit}/>}></Route>
+    </Routes>
+  );
+}
+
+export default App;
