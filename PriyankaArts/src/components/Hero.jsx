@@ -1,45 +1,78 @@
-import hero from '../../img/hero.jpeg'; 
+// import hero from '../../img/hero.jpeg'; 
 
 
-function Hero() {
+
+import React from "react";
+import "./Hero.css";
+
+const Hero = () => {
   return (
-    <section className="grid md:grid-cols-2 items-center gap-10 py-16 md:py-20">
+    <section className="hero-section">
+      <div className="hero-container">
 
-      <div>
-        <p className="text-xs tracking-[0.4em] mb-7">
-          ART · EMOTION · STORIES
-        </p>
+        {/* Left Content */}
+        <div className="hero-content">
 
-        <h1 style={{ color: "orange" }} className="font-serif text-6xl md:text-7xl leading-[1.08]   ">
-          Turning
-          <br />
-          Ideas into
-          <span className="italic text-orange-800"> Art.</span>
-        </h1>
+          <div className="hero-eyebrow">
+            <span></span>
+            <p>ARTS · PORTFOLIO</p>
+            <span></span>
+          </div>
 
-        <p className="text-gray-600 mt-7 max-w-md leading-7">
-          A journey through colors, emotions and endless
-          imagination. Welcome to my creative world.
-        </p>
+          <h1 className="hero-title">
+            Where Emotions
+            <br />
+            Meet <em>Art.</em>
+          </h1>
 
-        <a
-          href="#gallery"
-          className="inline-block bg-[#24221f] text-white rounded-full px-8 py-4 mt-8 text-sm hover:bg-orange-900 transition"
-        >
-          Explore Gallery →
-        </a>
-      </div>
+          <div className="hero-underline"></div>
 
-      <div className="h-[350px] md:h-[510px] overflow-hidden rounded-t-full">
-        <img
-          src={hero}
-          alt="Featured artwork"
-          className="w-full h-full object-cover"
-        />
+          <p className="hero-description">
+            A collection of artworks that speak, feel and inspire —
+            from pencil strokes to vibrant creations.
+          </p>
+
+          <a href="/artworks" className="hero-button">
+            Explore Gallery <span>→</span>
+          </a>
+
+        </div>
+
+        {/* Right Artwork Composition */}
+        <div className="hero-artwork">
+
+          <div className="hero-circle"></div>
+
+          <div className="hero-main-image">
+            <img
+              src="/images/hero-portrait.jpg"
+              alt="Featured pencil portrait artwork"
+            />
+          </div>
+
+          <div className="hero-secondary-image">
+            <img
+              src="/images/hero-artwork.jpg"
+              alt="Featured artwork"
+            />
+          </div>
+
+          <div className="hero-flower flower-one">✿</div>
+          <div className="hero-flower flower-two">✿</div>
+
+          <div className="hero-sparkle sparkle-one">✧</div>
+          <div className="hero-sparkle sparkle-two">✦</div>
+
+          <div className="hero-art-caption">
+            <span>01 / 02</span>
+            <span>ART & EMOTION</span>
+          </div>
+
+        </div>
+
       </div>
     </section>
   );
-}
+};
 
-export default Hero
-
+export default Hero;

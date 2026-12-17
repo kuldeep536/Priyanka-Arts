@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Home from "./components/Home";
 import AllArtworks from "./Artwork";
 import Contact from "./components/Contact";
+const API_URL = import.meta.env.VITE_API_URL
 
 function App() {
   interface ContactFormData {
@@ -11,7 +12,7 @@ function App() {
   message: string;
 }
   const handleContactSubmit = async (formData: ContactFormData) => {
-  const response = await fetch("http://localhost:5000/api/contact", {
+  const response = await fetch(`${API_URL}/api/contact`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

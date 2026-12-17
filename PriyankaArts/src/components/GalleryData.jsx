@@ -1,29 +1,50 @@
-import { useState , useEffect } from "react";
 
+import { useState, useEffect } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL;
 
+const GalleryData = () => {
+  const [data, setData] = useState([]);
 
+  useEffect(() => {
+    const fetchArt = async () => {
+      try {
+        console.log("API URL:", API_URL);
 
-const GalleryData = function(){
+        const response = await fetch(`${API_URL}/api/artwork`);
 
-    const [data , Setdata] = useState([]); 
-  useEffect(()=>{
-     const fetchArt = async ()=>{
-               try{
-                const response  = await fetch("http://localhost:5000/api/artwork"); 
-                const result  = await response.json(); 
-                Setdata(result.data)
-               }catch(err){
-                console.log("Api not working" , err)
-               }
-               
-     }
-     fetchArt()
-    },[])
+        console.log("Status:", response.status);
+        console.log("Headers:", [...response.headers.entries()]);
 
- return {data}
-}
+        if (!response.ok) {
+          throw new Error(`HTTP Error: ${response.status}`);
+        }
 
+        const contentType =
+          response.headers.get("content-type") || "";
 
+        if (!contentType.includes("application/json")) {
+          const text = await response.text();
+          console.log("Server response:", text);
 
-export default GalleryData
+          throw new Error("Response is not JSON");
+        }
+
+        const result = await response.json();
+
+        setData(
+          Array.isArray(result) ? result : result.data || []
+        );
+
+      } catch (err) {
+        console.error("API not working:", err.message);
+      }
+    };
+
+    fetchArt();
+  }, []);
+
+  return { data };
+};
+
+export default GalleryData;

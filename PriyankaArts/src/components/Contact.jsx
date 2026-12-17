@@ -1,6 +1,8 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
+const API_URL = import.meta.env.VITE_API_URL
 
 export default function Contact({ onSubmit }) {
   const [form, setForm] = useState({
@@ -23,7 +25,7 @@ export default function Contact({ onSubmit }) {
     try {
 
         const response = await axios.post(
-            "http://localhost:5000/api/contact",
+            `${API_URL}/api/contact`,
             form
         );
 
@@ -53,10 +55,16 @@ export default function Contact({ onSubmit }) {
     "w-full bg-[#F9F7F1] border border-[#DED7CA] rounded-lg px-4 py-3 text-sm text-[#29251F] outline-none focus:border-[#A66B43] transition placeholder:text-[#A39A8D]";
 
   return (
+    <>
+     <Link to="/" className="text-1xl text-[#29251F] tracking-widest uppercase">
+          ← Back to Home
+        </Link>
     <section
       id="contact"
       className="bg-[#F5F1E8] px-6 md:px-16 lg:px-24 py-24 md:py-32"
     >
+      
+
       <div className="max-w-7xl mx-auto">
 
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
@@ -244,5 +252,6 @@ export default function Contact({ onSubmit }) {
         </div>
       </div>
     </section>
+    </>
   );
 }

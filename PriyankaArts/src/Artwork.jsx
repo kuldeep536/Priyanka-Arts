@@ -2,43 +2,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import GalleryData from "./components/GalleryData";
-const artworks = [
-  {
-    id: 1,
-    title: "Portrait Study",
-    category: "Portraits",
-    medium: "Graphite",
-    image: "/images/portrait.jpg",
-  },
-  {
-    id: 2,
-    title: "Joker",
-    category: "Sketches",
-    medium: "Graphite & Charcoal",
-    image: "/images/joker.jpg",
-  },
-  {
-    id: 3,
-    title: "Landscape",
-    category: "Paintings",
-    medium: "Oil on Canvas",
-    image: "/images/landscape.jpg",
-  },
-  {
-    id: 4,
-    title: "Floral Study",
-    category: "Paintings",
-    medium: "Acrylic",
-    image: "/images/floral.jpg",
-  },
-  {
-    id: 5,
-    title: "Urban Life",
-    category: "Sketches",
-    medium: "Watercolor",
-    image: "/images/urban.jpg",
-  },
-];
 
 const categories = ["All", "Portraits", "Sketches", "Paintings"];
 

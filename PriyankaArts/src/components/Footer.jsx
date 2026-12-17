@@ -11,9 +11,8 @@ function Footer() {
         </a>
 
         <div className="flex gap-6 text-sm">
-          <a href="#" className="hover:opacity-50">Instagram</a>
-          <a href="#" className="hover:opacity-50">Pinterest</a>
-          <a href="mailto:hello@kuldeeparts.com" className="hover:opacity-50">
+          <a href="https://www.instagram.com/priyankaagrawalart/" className="hover:opacity-50">Instagram</a>
+          <a href="mailto:hello@impriyankaagrawal@gmail.com" className="hover:opacity-50">
             Email
           </a>
         </div>
