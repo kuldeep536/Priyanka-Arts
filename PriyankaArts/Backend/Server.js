@@ -19,7 +19,7 @@ console.log("ROUTER IMPORTED SUCCESSFULLY");
 
 app.use(cors({
       origin: ["http://localhost:5173",
-            // "https://factorycare-saas-2026-ii2z5clt5-kuldeeps-projects-e7c89d61.vercel.app"
+             "https://priyanka-arts.vercel.app"
       ]
 }))
 
