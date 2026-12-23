@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import GalleryData from "./components/GalleryData";
 
-const categories = ["All", "Portraits", "Sketches", "Paintings"];
+const categories = ["All", "Water colour", "Acrylic", "Oil" , "Ink" , "Graphite"];
 
  function AllArtworks() {
     const {data} = GalleryData()
@@ -14,7 +14,7 @@ const categories = ["All", "Portraits", "Sketches", "Paintings"];
     activeCategory === "All"
       ? data
       : data.filter(
-          (artwork) => artwork.category === activeCategory
+          (artwork) => artwork.medium === activeCategory
         );
 
   return (
@@ -37,7 +37,7 @@ const categories = ["All", "Portraits", "Sketches", "Paintings"];
           A Collection of Creativity
         </p>
 
-        <h1 className="font-serif text-5xl md:text-7xl">
+        <h1 className="font-serif !text-[#994a28] text-5xl md:text-7xl">
           All Artworks<span className="italic text-orange-800">.</span>
         </h1>
 
@@ -74,15 +74,15 @@ const categories = ["All", "Portraits", "Sketches", "Paintings"];
               <div className="overflow-hidden bg-stone-200 aspect-[4/5]">
                 <img
                   src={artwork.image}
-                  alt={artwork.title}
+                  alt={artwork.artName}
                   className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
 
               <div className="pt-4 flex justify-between items-start gap-3">
                 <div>
-                  <h2 className="font-serif text-xl">
-                    {artwork.title}
+                  <h2 className="font-serif  text-xl !text-black">
+                    {artwork.artName}
                   </h2>
                   <p className="text-sm text-stone-500 mt-1">
                     {artwork.medium}

@@ -57,15 +57,15 @@ function Gallery() {
 
             <div className="absolute bottom-0 left-0 p-5 text-white">
               <h3 className="font-serif text-2xl">
-                {art.title}
+                {art.artName}
               </h3>
               <p className="text-xs mt-1 opacity-80">
-                {art.category}
+                {art.medium}
               </p>
             </div>
 
             <span className="absolute bottom-5 right-5 text-xs text-white">
-              0{index + 1} / 04
+              0{index + 1} / 05
             </span>
           </div></Link>       
         ))}
