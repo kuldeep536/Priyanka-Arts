@@ -45,7 +45,7 @@ const ArtworkDetails = () => {
       <div className="max-w-7xl mx-auto mt-6 mb-5 text-sm text-gray-500">
         <Link to="/">HOME</Link>
         {" / "}
-        <Link to="/gallery">GALLERY</Link>
+        <Link to="/artworks">GALLERY</Link>
         {" / "}
         <span className="text-gray-800">ARTWORK DETAILS</span>
       </div>
@@ -70,7 +70,7 @@ const ArtworkDetails = () => {
             FEATURED ARTWORK
           </span>
 
-          <h1 className="text-3xl md:text-4xl font-semibold text-[#29251f]">
+          <h1 className="text-3xl md:text-4xl font-semibold !text-[#994a28]">
             {art.artName}
           </h1>
 
@@ -122,7 +122,7 @@ const ArtworkDetails = () => {
           </button>
 
           <button
-            onClick={() => navigate("/gallery")}
+            onClick={() => navigate("/artworks")}
             className="mt-4 text-sm text-gray-600 hover:text-black"
           >
             ← Back to Gallery
