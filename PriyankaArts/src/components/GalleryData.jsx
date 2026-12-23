@@ -1,7 +1,8 @@
 
 import { useState, useEffect } from "react";
 
-const API_URL = import.meta.env.API_URL;
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 const GalleryData = () => {
   const [data, setData] = useState([]);
@@ -12,9 +13,9 @@ const GalleryData = () => {
         console.log("API URL:", API_URL);
 
         const response = await fetch(`${API_URL}/api/artwork`);
-
-        console.log("Status:", response.status);
-        console.log("Headers:", [...response.headers.entries()]);
+     
+        // console.log(response.json())
+        
 
         if (!response.ok) {
           throw new Error(`HTTP Error: ${response.status}`);
@@ -35,6 +36,8 @@ const GalleryData = () => {
         setData(
           Array.isArray(result) ? result : result.data || []
         );
+
+        // console.log(data)
 
       } catch (err) {
         console.error("API not working:", err.message);

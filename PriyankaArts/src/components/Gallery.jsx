@@ -3,42 +3,12 @@ import GalleryData from "./GalleryData";
 import { Link } from "react-router-dom"
 
 useState
-const artworks = [
-  {
-    title: "Landscape",
-    category: "Oil on Canvas",
-    image:
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000",
-    className: "gallery-large",
-  },
-  {
-    title: "Sketches",
-    category: "Charcoal",
-    image:
-      "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800",
-    className: "gallery-small",
-  },
-  {
-    title: "Urban Life",
-    category: "Watercolor",
-    image:
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800",
-    className: "gallery-small",
-  },
-  {
-    title: "Floral Study",
-    category: "Acrylic",
-    image:
-      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",
-    className: "gallery-tall",
-  },
-];
 
 
 function Gallery() {
   const {data} = GalleryData()
-  console.log(data)
-  console.log(data.item)
+    const newData = data.slice(0 , 5)   
+   
   return (
     <section id="gallery" className="py-16">
 
@@ -58,7 +28,12 @@ function Gallery() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-        {data.map((art, index) => (
+        {newData.map((art, index) => (
+             
+          <Link 
+            key={art._id || art.id || index}
+          to={`/artwork/${art._id || art.id || index}`}
+          className="block">
           <div
             key={art.title}
             className={`group relative overflow-hidden bg-gray-200 ${
@@ -72,7 +47,10 @@ function Gallery() {
             <img
               src={art.image}
               alt={art.title}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105"
+          
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
@@ -89,10 +67,10 @@ function Gallery() {
             <span className="absolute bottom-5 right-5 text-xs text-white">
               0{index + 1} / 04
             </span>
-          </div>
+          </div></Link>       
         ))}
 
-      </div>
+      </div>       
     </section>
   );
 }

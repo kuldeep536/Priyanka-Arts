@@ -3,6 +3,7 @@ import Home from "./components/Home";
 import AllArtworks from "./Artwork";
 import Contact from "./components/Contact";
 const API_URL = import.meta.env.VITE_API_URL
+import ArtworkDetails from "./components/ArtWorkDetails";
 
 function App() {
   interface ContactFormData {
@@ -30,9 +31,11 @@ function App() {
 };
   return (
     <Routes>
+       
       <Route path="/" element={<Home />} />
       <Route path="/artworks" element={<AllArtworks />} />
       <Route path="/contact" element={<Contact onSubmit={handleContactSubmit}/>}></Route>
+      <Route path="/artwork/:id" element={<ArtworkDetails />} />
     </Routes>
   );
 }
