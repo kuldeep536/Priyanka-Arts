@@ -40,6 +40,13 @@ Galrouter.get("/artworks/:id", async (req,res) =>{
   try{
                 const id = req.params.id ; 
                 const result = await ArtCollection.findById(id);  
+                // Check if artwork exists
+        if (!result) {
+            return res.status(404).json({
+                success: false,
+                message: "Artwork not found"
+            });
+        }
                 res.status(200).json({
                   data: result , 
                   message: "Data founded"
