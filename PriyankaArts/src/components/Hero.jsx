@@ -1,4 +1,4 @@
-// import hero from '../../img/hero.jpeg'; 
+ import hero from "../..//img/hero.jpeg"
 
 
 
@@ -45,12 +45,12 @@ const Hero = () => {
 
           <div className="hero-main-image">
             <img
-              src="/images/hero-portrait.jpg"
+              src={hero}
               alt="Featured pencil portrait artwork"
             />
           </div>
 
-          <div className="hero-secondary-image">
+          {/* <div className="hero-secondary-image">
             <img
               src="/images/hero-artwork.jpg"
               alt="Featured artwork"
@@ -61,7 +61,7 @@ const Hero = () => {
           <div className="hero-flower flower-two">✿</div>
 
           <div className="hero-sparkle sparkle-one">✧</div>
-          <div className="hero-sparkle sparkle-two">✦</div>
+          <div className="hero-sparkle sparkle-two">✦</div> */}
 
           <div className="hero-art-caption">
             <span>01 / 02</span>

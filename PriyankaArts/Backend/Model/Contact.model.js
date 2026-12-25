@@ -8,7 +8,7 @@ const ContactSchema = new mongoose.Schema({
      },
      email:{
         type : String,
-        require : true
+        required : true
      },
      enquiry:{
         type : String
