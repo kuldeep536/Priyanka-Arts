@@ -29,13 +29,13 @@ Conrouter.post("/contact", async (req, res) => {
     });
 
 console.log("Contact saved successfully!");
-console.log("MongoDB ID:", newUserContact._id);
+// console.log("MongoDB ID:", newUserContact._id);
 console.log("Database:", mongoose.connection.name);
 
     const savedContact = await userContact.save();
 
 console.log("Contact saved successfully!");
-console.log("MongoDB ID:", newUserContact._id);
+console.log("MongoDB ID:", savedContact._id);
 console.log("Database:", mongoose.connection.name);
     console.log("MongoDB: Contact saved successfully!");
     console.log("Saved Contact ID:", savedContact._id);
