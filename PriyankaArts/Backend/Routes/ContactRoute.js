@@ -1,7 +1,7 @@
 import express from "express"
 const Conrouter = express.Router(); 
 import ContactUsers from "../Model/Contact.model.js";
-import sendEmail from "../Whatsaaputility/Email.js";
+import sendEmail from "../Email.js";
 
 
 // Conrouter.post("/contact", async (req ,res)=>{

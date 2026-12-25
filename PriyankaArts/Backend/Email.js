@@ -3,12 +3,13 @@ dotenv.config();
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-console.log(
+
+const sendEmail = async (data) => {
+  try {
+    console.log(
   "Resend API key loaded:",
   Boolean(process.env.RESEND_API_KEY)
 );
-const sendEmail = async (data) => {
-  try {
     const { data: result, error } = await resend.emails.send({
       from: "Priyanka Arts <onboarding@resend.dev>",
       to: [process.env.OWNER_EMAIL],
