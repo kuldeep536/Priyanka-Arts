@@ -35,7 +35,7 @@ Galrouter.get("/artwork", async (req, res) => {
   }
 });
 
-Galrouter.get("/artworks/id:" , async (req,res) =>{
+Galrouter.get("/artworks/:id", async (req,res) =>{
 
   try{
                 const id = req.params.id ; 
