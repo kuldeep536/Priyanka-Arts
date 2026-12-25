@@ -35,4 +35,19 @@ Galrouter.get("/artwork", async (req, res) => {
   }
 });
 
+Galrouter.get("/artworks/id:" , async (req,res) =>{
+
+  try{
+                const id = req.params.id ; 
+                const result = await ArtCollection.findById(id);  
+                res.status(200).json({
+                  data: result , 
+                  message: "Data founded"
+                })
+              }catch(err){
+                res.status(404).json({
+                  message: err.message
+                })
+              }
+} , )
 export default Galrouter;
