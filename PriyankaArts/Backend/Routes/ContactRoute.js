@@ -1,5 +1,6 @@
 import express from "express"
 const Conrouter = express.Router(); 
+import mongoose from "mongoose";
 import ContactUsers from "../Model/Contact.model.js";
 import sendEmail from "../Email.js";
 
@@ -27,12 +28,19 @@ Conrouter.post("/contact", async (req, res) => {
       message
     });
 
+console.log("Contact saved successfully!");
+console.log("MongoDB ID:", newUserContact._id);
+console.log("Database:", mongoose.connection.name);
+
     const savedContact = await userContact.save();
 
+console.log("Contact saved successfully!");
+console.log("MongoDB ID:", newUserContact._id);
+console.log("Database:", mongoose.connection.name);
     console.log("MongoDB: Contact saved successfully!");
     console.log("Saved Contact ID:", savedContact._id);
 
-    // Send email separately
+    // Send email separatelyA
     try {
       await sendEmail({
         name,
