@@ -20,22 +20,29 @@ export default function Contact({ onSubmit }) {
   const handleSubmit = async (e) => {
   e.preventDefault();
 
-  console.log("1. Submit function started");
-  console.log("2. Form Data:", form);
-  console.log("3. API URL:", API_URL);
+  // console.log("1. Submit function started");
+  // console.log("2. Form Data:", form);
+  // console.log("3. API URL:", API_URL);
 
   try {
-    console.log("4. Sending API request...");
+    // console.log("4. Sending API request...");
 
     const response = await axios.post(
       `${API_URL}/api/contact`,
       form
     );
 
-    console.log("5. API Response:", response);
-    console.log("6. Response Data:", response.data);
+    // console.log("5. API Response:", response);
+    // console.log("6. Response Data:", response.data);
 
     setStatus("Enquiry submitted successfully!");
+    setForm({ 
+                 name: "",
+                email: "",
+                enquiry: "",
+                message: ""
+
+    })
 
   } catch (error) {
     console.log("7. API ERROR:", error);
