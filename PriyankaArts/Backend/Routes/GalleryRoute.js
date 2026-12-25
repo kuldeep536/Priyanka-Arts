@@ -19,7 +19,21 @@ import ArtCollection from "../Model/Gellerymodel.js";
 // READ ALL ARTWORKS
 Galrouter.get("/artwork", async (req, res) => {
   try {
-    const artworks = await ArtCollection.find();
+    const {artName , medium , type} = req.query;
+    const box = {};
+    if(artName){
+        box.artName = {
+          $regex : artName , 
+          $options : "i"
+        }
+    }
+    if(medium){
+      box.medium = medium
+    }
+    if(type){
+      box.type = type
+    }
+    const artworks = await ArtCollection.find(box);
 
     res.status(200).json({
       success: true,
