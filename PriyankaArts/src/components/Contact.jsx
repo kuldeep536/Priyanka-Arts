@@ -14,42 +14,76 @@ export default function Contact({ onSubmit }) {
 
   const [status, setStatus] = useState("");
 
-  const handleChange = (e) => {
+    const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
-
   const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    e.preventDefault();
+  console.log("1. Submit function started");
+  console.log("2. Form Data:", form);
+  console.log("3. API URL:", API_URL);
 
-    try {
+  try {
+    console.log("4. Sending API request...");
 
-        const response = await axios.post(
-            `${API_URL}/api/contact`,
-            form
-        );
+    const response = await axios.post(
+      `${API_URL}/api/contact`,
+      form
+    );
 
-        if (response.data.success) {
+    console.log("5. API Response:", response);
+    console.log("6. Response Data:", response.data);
 
-            setStatus("Thank you! Your enquiry has been received.");
+    setStatus("Enquiry submitted successfully!");
 
-            setForm({
-                name: "",
-                email: "",
-                enquiry: "",
-                message: ""
-            });
+  } catch (error) {
+    console.log("7. API ERROR:", error);
+    console.log("8. Error Response:", error.response?.data);
+    console.log("9. Error Message:", error.message);
 
-        }
+    setStatus("Something went wrong!");
+  }
 
-    } catch (error) {
-
-        console.log(error.response?.data || error.message);
-
-        setStatus("Something went wrong. Please try again.");
-
-    }
+  console.log("10. Submit function completed");
 };
+
+
+
+//   const handleSubmit = async (e) => {
+
+//     e.preventDefault();
+// console.log("API URL:", API_URL);
+
+//     try {
+// console.log("Form Data:", form);
+//         const response = await axios.post(
+//             `${API_URL}/api/contact`,
+//             form
+//         );
+//       console.log(response.data)
+//         if (response.data.success) {
+
+//             setStatus("Thank you! Your enquiry has been received.");
+
+//             setForm({
+//                 name: "",
+//                 email: "",
+//                 enquiry: "",
+//                 message: ""
+//             });
+
+//         }
+
+//     } catch (error) {
+
+//  console.log("Status:", error.response?.status);
+//   console.log("Backend Error:", error.response?.data);
+//   console.log("Full Error:", error);
+
+//   setStatus("Something went wrong. Please try again.");
+//     }
+// };
 
   const inputStyle =
     "w-full bg-[#F9F7F1] border border-[#DED7CA] rounded-lg px-4 py-3 text-sm text-[#29251F] outline-none focus:border-[#A66B43] transition placeholder:text-[#A39A8D]";
