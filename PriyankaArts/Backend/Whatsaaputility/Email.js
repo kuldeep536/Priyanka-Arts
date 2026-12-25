@@ -1,55 +1,38 @@
-import nodemailer from "nodemailer";
 import dotenv from "dotenv";
-
 dotenv.config();
+import { Resend } from "resend";
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
-
+const resend = new Resend(process.env.RESEND_API_KEY);
+console.log(
+  "Resend API key loaded:",
+  Boolean(process.env.RESEND_API_KEY)
+);
 const sendEmail = async (data) => {
-
-    try {
-
-        const info = await transporter.sendMail({
-
-            from: process.env.EMAIL_USER,
-
-            to: process.env.OWNER_EMAIL,
-
-            replyTo: data.email,
-
-            subject: "New Contact Form Enquiry",
-
-            text: `
-You have received a new enquiry!
-
+  try {
+    const { data: result, error } = await resend.emails.send({
+      from: "Priyanka Arts <onboarding@resend.dev>",
+      to: [process.env.OWNER_EMAIL],
+      replyTo: data.email,
+      subject: "New Contact Form Enquiry",
+      text: `
 Name: ${data.name}
-
 Email: ${data.email}
-
 Enquiry: ${data.enquiry}
-
 Message: ${data.message}
-            `
+      `,
+    });
 
-        });
-
-        console.log("Email sent successfully:", info.messageId);
-
-        return info;
-
-    } catch (error) {
-
-        console.log("Email sending error:", error);
-
-        throw error;
+    if (error) {
+      throw new Error(error.message);
     }
+
+    console.log("Email sent:", result.id);
+    return result;
+
+  } catch (error) {
+    console.error("Email sending error:", error);
+    throw error;
+  }
 };
 
 export default sendEmail;
