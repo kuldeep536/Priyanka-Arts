@@ -4,41 +4,102 @@ import ContactUsers from "../Model/Contact.model.js";
 import sendEmail from "../Email.js";
 
 
-Conrouter.post("/contact", async (req ,res)=>{
+
+Conrouter.post("/contact", async (req, res) => {
+  try {
+    console.log("Received form data:", req.body);
+
+    const { name, email, enquiry, message } = req.body;
+
+    // Validate required fields
+    if (!name || !email) {
+      return res.status(400).json({
+        success: false,
+        message: "Name and email are required"
+      });
+    }
+
+    // Save contact in MongoDB
+    const userContact = new ContactUsers({
+      name,
+      email,
+      enquiry,
+      message
+    });
+
+    const savedContact = await userContact.save();
+
+    console.log("MongoDB: Contact saved successfully!");
+    console.log("Saved Contact ID:", savedContact._id);
+
+    // Send email separately
+    try {
+      await sendEmail({
+        name,
+        email,
+        enquiry,
+        message
+      });
+
+      console.log("Email sent successfully!");
+    } catch (emailError) {
+      console.error("Email failed:", emailError.message);
+    }
+
+    // Return success even if email fails
+    return res.status(201).json({
+      success: true,
+      message: "Contact information saved successfully",
+      ContactInfo: savedContact
+    });
+
+  } catch (err) {
+    console.error("Contact saving error:", err);
+
+    return res.status(500).json({
+      success: false,
+      message: err.message
+    });
+  }
+});
+
+export default Conrouter;
+
+// Conrouter.post("/contact", async (req ,res)=>{
   
-  try{ 
-    console.log(req.body)
-     const { name, email, enquiry, message } = req.body;
+//   try{ 
+//     console.log(req.body)
+//      const { name, email, enquiry, message } = req.body;
 
-    // Create new contact document
-    const userContact = new ContactUsers(
-        {name : name , 
-         email : email , 
-         enquiry : enquiry , 
-         message : message   
-        }
-    )
+//     // Create new contact document
+//     const userContact = new ContactUsers(
+//         {name : name , 
+//          email : email , 
+//          enquiry : enquiry , 
+//          message : message   
+//         }
+//     )
 
+//        console.log(userContact)
+//     const newUserContact = await userContact.save()
 
-    const newUserContact = await userContact.save()
-
-              await sendEmail({
-            name,
-            email,
-            enquiry,
-            message
-        });
-              console.log("Email sent successfully!");
-     res.status(201).json({
-        message: "New Contact user contact information saved",
-        ContactInfo : newUserContact
-  })
-}catch(err){
-    console.log(err)
-    res.status(500).json({
-        message:"New contact user info not saved"
-    })
-} })
+//               await sendEmail({
+//             name,
+//             email,
+//             enquiry,
+//             message
+//         });
+//               console.log("Email sent successfully!");
+//      res.status(201).json({
+//         message: "New Contact user contact information saved",
+//         ContactInfo : newUserContact
+//   })
+// }catch(err){
+//     console.log(err)
+//     res.status(500).json({
+//         message:"New contact user info not saved"
+//     })
+// } })
 
 // import express from "express";
 
@@ -94,4 +155,4 @@ Conrouter.post("/contact", async (req ,res)=>{
 
 
 
-export default Conrouter
+// export default Conrouter
